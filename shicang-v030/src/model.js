@@ -1,5 +1,5 @@
-export const FORMAT_VERSION = 2;
-export const APP_VERSION = '0.2.0';
+export const FORMAT_VERSION = 3;
+export const APP_VERSION = '0.3.0';
 export const TYPES = {
   image: { label: '图片组', short: '图片', icon: '▧' },
   video: { label: '视频', short: '视频', icon: '▶' },
