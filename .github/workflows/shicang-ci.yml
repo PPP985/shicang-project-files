@@ -1,0 +1,28 @@
+name: Shicang CI
+on:
+  push:
+    branches:
+      - dev/0.3.0-foundation
+    paths:
+      - "shicang-v030/**"
+      - ".github/workflows/shicang-ci.yml"
+  pull_request:
+    paths:
+      - "shicang-v030/**"
+      - ".github/workflows/shicang-ci.yml"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: shicang-v030
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: node --check src/app.js
+      - run: node --check src/model.js
+      - run: node --check src/db.js
+      - run: node --check src/backup.js
